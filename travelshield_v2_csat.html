@@ -1,0 +1,766 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--nv:#0B1628;--nv2:#111e33;--nv3:#1a2d48;--nv4:#1f3554;
+--bl:#1e6fd9;--bl2:#2e85f0;--bl3:#6aaeff;
+--tl:#0fa88a;--tl2:#1dbda0;--tl3:#3dd6bb;
+--am:#f59e0b;--am2:#fbc63d;
+--rd:#dc2626;--rd2:#ef4444;
+--gn:#16a34a;--gn2:#22c55e;
+--pu:#7c3aed;--pu2:#a78bfa;
+--pk:#db2777;--pk2:#f472b6;
+--sl:#94a3b8;--sl2:#cbd5e1;--sl3:#e2e8f0;
+--wh:#fff;--gs:rgba(255,255,255,.06);--gs2:rgba(255,255,255,.10);--gs3:rgba(255,255,255,.035);
+}
+body{background:var(--nv);color:var(--wh);font-family:'Inter',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+nav{position:sticky;top:0;z-index:100;background:rgba(11,22,40,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:-.02em;flex-shrink:0}
+.logo-sq{width:30px;height:30px;background:var(--bl);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.nav-links{display:flex;align-items:center;gap:2px;overflow-x:auto}
+.nl{padding:5px 11px;border-radius:6px;font-size:.8rem;color:var(--sl2);cursor:pointer;transition:all .15s;border:none;background:none;font-family:inherit;white-space:nowrap}
+.nl:hover{background:var(--gs);color:var(--wh)}
+.nl.active{background:var(--gs2);color:var(--wh)}
+.ns{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--tl2);flex-shrink:0}
+.sd{width:7px;height:7px;border-radius:50%;background:var(--gn2);animation:pd 2s infinite}
+@keyframes pd{0%,100%{opacity:1}50%{opacity:.4}}
+
+.pg{display:none;min-height:calc(100vh - 60px)}
+.pg.active{display:block}
+
+/* HERO */
+.hero{padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% -10%,rgba(30,111,217,.18) 0%,transparent 65%)}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:rgba(30,111,217,.14);border:1px solid rgba(30,111,217,.3);color:var(--bl3);padding:4px 13px;border-radius:20px;font-size:.75rem;font-weight:500;margin-bottom:1.25rem;letter-spacing:.04em}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5.5vw,3.8rem);font-weight:700;line-height:1.06;letter-spacing:-.03em;margin-bottom:1rem}
+.hero h1 em{color:var(--bl3);font-style:normal}
+.hero p{font-size:1rem;color:var(--sl);max-width:540px;margin:0 auto 2rem;line-height:1.7}
+.hcta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.bp{background:var(--bl);color:#fff;border:none;padding:11px 24px;border-radius:9px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bp:hover{background:var(--bl2);transform:translateY(-1px)}
+.bo{background:transparent;color:var(--wh);border:1px solid rgba(255,255,255,.2);padding:11px 24px;border-radius:9px;font-size:.9rem;font-weight:500;cursor:pointer;font-family:inherit;transition:all .15s}
+.bo:hover{background:var(--gs);border-color:rgba(255,255,255,.35)}
+.hstats{display:flex;background:var(--gs3);border:1px solid rgba(255,255,255,.08);border-radius:14px;max-width:700px;margin:0 auto;overflow:hidden}
+.hs{flex:1;padding:1.25rem .75rem;text-align:center;border-right:1px solid rgba(255,255,255,.07)}
+.hs:last-child{border-right:none}
+.hv{font-family:'Space Grotesk',sans-serif;font-size:1.55rem;font-weight:700;display:block}
+.hl{font-size:.7rem;color:var(--sl);margin-top:3px;letter-spacing:.03em}
+
+/* SECTIONS */
+.sec{padding:3rem 2rem;max-width:1100px;margin:0 auto}
+.slbl{font-size:.68rem;font-weight:600;letter-spacing:.12em;color:var(--tl2);text-transform:uppercase;margin-bottom:.6rem}
+.stit{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.75rem}
+.ssub{color:var(--sl);line-height:1.7;max-width:520px;font-size:.9rem}
+.div{height:1px;background:rgba(255,255,255,.07);margin:0 2rem}
+
+/* FEAT GRID */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:2rem}
+.fc{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:1.25rem;transition:all .2s}
+.fc:hover{background:var(--gs);border-color:rgba(255,255,255,.12);transform:translateY(-2px)}
+.fi{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:.85rem}
+.fi.bl{background:rgba(30,111,217,.2);color:var(--bl3)}
+.fi.tl{background:rgba(15,168,138,.2);color:var(--tl2)}
+.fi.am{background:rgba(245,158,11,.2);color:var(--am2)}
+.fi.gn{background:rgba(22,163,74,.2);color:var(--gn2)}
+.fi.pu{background:rgba(124,58,237,.2);color:var(--pu2)}
+.fi.pk{background:rgba(219,39,119,.2);color:var(--pk2)}
+.fc h3{font-size:.9rem;font-weight:600;margin-bottom:.4rem}
+.fc p{font-size:.8rem;color:var(--sl);line-height:1.6}
+
+/* DASHBOARD */
+.dash{padding:1.75rem;max-width:1200px;margin:0 auto}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:10px}
+.dt{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--gs);border:1px solid rgba(255,255,255,.1);padding:4px 12px;border-radius:16px;font-size:.75rem;cursor:pointer;transition:all .15s;color:var(--sl2)}
+.chip:hover,.chip.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:1.25rem}
+.kpi{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:1rem}
+.kl{font-size:.68rem;color:var(--sl);font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.4rem}
+.kv{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;line-height:1}
+.ks{font-size:.7rem;margin-top:3px}
+.ku{color:var(--gn2)}.kd{color:var(--rd2)}.kn{color:var(--am2)}
+.mg{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media(max-width:680px){.mg{grid-template-columns:1fr}}
+.panel{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:1.1rem}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.pt{font-size:.82rem;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:16px;font-size:.68rem;font-weight:500}
+.badge.rd{background:rgba(220,38,38,.18);color:var(--rd2)}
+.badge.am{background:rgba(245,158,11,.18);color:var(--am2)}
+.badge.gn{background:rgba(22,163,74,.18);color:var(--gn2)}
+.badge.bl{background:rgba(30,111,217,.18);color:var(--bl3)}
+.badge.pu{background:rgba(124,58,237,.18);color:var(--pu2)}
+.ilist{display:flex;flex-direction:column;gap:8px}
+.inc{display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--gs3);border:1px solid rgba(255,255,255,.05);border-radius:8px;cursor:pointer;transition:all .15s}
+.inc:hover{background:var(--gs);border-color:rgba(255,255,255,.1)}
+.idot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.idot.rd{background:var(--rd2);box-shadow:0 0 6px var(--rd2)}
+.idot.am{background:var(--am2);box-shadow:0 0 6px var(--am2)}
+.idot.gn{background:var(--gn2);box-shadow:0 0 6px var(--gn2)}
+.it{font-size:.8rem;font-weight:500;margin-bottom:2px}
+.im{font-size:.7rem;color:var(--sl)}
+.pb{height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin:5px 0}
+.pf{height:100%;border-radius:2px;transition:width .6s}
+
+/* CSAT PAGE */
+.csat{padding:1.75rem;max-width:1100px;margin:0 auto}
+.nps-hero{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;background:var(--gs3);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem;align-items:center}
+@media(max-width:600px){.nps-hero{grid-template-columns:1fr}}
+.nps-score-ring{width:110px;height:110px;position:relative;flex-shrink:0}
+.nps-score-ring svg{width:110px;height:110px}
+.nps-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.nps-num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--tl2);line-height:1}
+.nps-lbl{font-size:.6rem;color:var(--sl);letter-spacing:.06em}
+.nps-details h2{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.35rem}
+.nps-details p{font-size:.8rem;color:var(--sl);line-height:1.6;margin-bottom:.85rem}
+.nps-seg{display:flex;gap:1rem;flex-wrap:wrap}
+.seg{text-align:center}
+.seg-val{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700}
+.seg-lbl{font-size:.68rem;color:var(--sl)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:1.25rem}
+.ccard{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:1rem}
+.cc-lbl{font-size:.68rem;color:var(--sl);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.cc-val{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;line-height:1;margin-bottom:.25rem}
+.cc-bar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.cc-fill{height:100%;border-radius:2px}
+.chart-panel{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:1.25rem;margin-bottom:1.25rem}
+.reviews-panel{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:1.25rem;margin-bottom:1.25rem}
+.review-filters{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.rf{padding:4px 11px;border-radius:14px;font-size:.73rem;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:var(--gs);color:var(--sl2);transition:all .15s}
+.rf.on,.rf:hover{background:var(--bl);border-color:var(--bl);color:#fff}
+.review-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:4px}
+.review-list::-webkit-scrollbar{width:3px}
+.review-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+.review{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:12px}
+.rv-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;flex-shrink:0}
+.rv-name{font-size:.83rem;font-weight:600}
+.rv-meta{font-size:.7rem;color:var(--sl)}
+.stars{color:var(--am2);font-size:.8rem;letter-spacing:1px}
+.rv-body{font-size:.8rem;color:var(--sl2);line-height:1.6}
+.rv-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.rv-tag{padding:2px 8px;border-radius:10px;font-size:.66rem;font-weight:500}
+.rv-tag.gn{background:rgba(22,163,74,.15);color:var(--gn2)}
+.rv-tag.bl{background:rgba(30,111,217,.15);color:var(--bl3)}
+.rv-tag.am{background:rgba(245,158,11,.15);color:var(--am2)}
+.rv-tag.rd{background:rgba(220,38,38,.15);color:var(--rd2)}
+.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem}
+@media(max-width:580px){.breakdown-grid{grid-template-columns:1fr}}
+.rating-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.rating-row span:first-child{font-size:.75rem;min-width:20px;text-align:right;color:var(--sl2)}
+.rb-bar{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.rb-fill{height:100%;border-radius:3px;background:var(--am2);transition:width .6s}
+.rating-row span:last-child{font-size:.72rem;color:var(--sl);min-width:26px}
+.trend-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.8rem}
+.trend-row:last-child{border-bottom:none}
+.trend-badge{padding:2px 7px;border-radius:8px;font-size:.68rem;font-weight:600}
+
+/* ACCOMMODATION */
+.acc-pg{padding:1.75rem;max-width:1050px;margin:0 auto}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:1.25rem}
+.hcard{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:13px;overflow:hidden;transition:all .2s;cursor:pointer}
+.hcard:hover{border-color:rgba(255,255,255,.14);transform:translateY(-2px)}
+.him{height:120px;background:var(--nv3);display:flex;align-items:center;justify-content:center;font-size:2.2rem;position:relative}
+.him .stars{position:absolute;bottom:7px;right:9px;font-size:.65rem;color:var(--am2)}
+.him .vfd{position:absolute;top:7px;left:7px;background:rgba(22,163,74,.9);color:#fff;font-size:.62rem;font-weight:600;padding:2px 7px;border-radius:4px}
+.him .csat-badge{position:absolute;top:7px;right:7px;background:rgba(124,58,237,.9);color:#fff;font-size:.62rem;font-weight:600;padding:2px 7px;border-radius:4px}
+.hbody{padding:.9rem}
+.hn{font-size:.9rem;font-weight:700;margin-bottom:3px}
+.hl{font-size:.73rem;color:var(--sl);margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.hm{display:flex;justify-content:space-between;align-items:flex-end}
+.hp{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--bl3)}
+.hp span{font-size:.65rem;color:var(--sl);font-weight:400}
+.rl{font-size:.68rem;font-weight:600;color:var(--am2)}
+.hotel-rating{display:flex;align-items:center;gap:4px;margin-bottom:5px}
+.hr-score{font-size:.8rem;font-weight:700;color:var(--tl2)}
+.hr-stars{font-size:.7rem;color:var(--am2)}
+.hr-cnt{font-size:.67rem;color:var(--sl)}
+
+/* ALERTS */
+.alrt-pg{padding:1.75rem;max-width:880px;margin:0 auto}
+.acompose{background:var(--gs3);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:1.25rem;margin-bottom:1.25rem}
+.atypes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.at{background:var(--gs3);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:6px 12px;cursor:pointer;font-size:.77rem;font-weight:500;transition:all .15s}
+.at:hover,.at.on{background:rgba(30,111,217,.2);border-color:rgba(30,111,217,.5);color:var(--bl3)}
+.alog{display:flex;flex-direction:column;gap:8px;margin-top:1.25rem}
+.ae{background:var(--gs3);border:1px solid rgba(255,255,255,.06);border-left:3px solid transparent;border-radius:8px;padding:10px 12px;font-size:.8rem}
+.ae.cr{border-left-color:var(--rd2)}.ae.wa{border-left-color:var(--am2)}
+.ae.in{border-left-color:var(--bl3)}.ae.su{border-left-color:var(--gn2)}
+.at-top{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.atime{font-size:.68rem;color:var(--sl);margin-left:auto}
+
+/* PASSENGERS */
+.pax-pg{padding:1.75rem;max-width:900px;margin:0 auto}
+.sbox{background:var(--gs3);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:1.25rem;margin-bottom:1.25rem}
+.srow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.85rem}
+.ig{flex:1;min-width:160px}
+.ilbl{font-size:.67rem;font-weight:600;color:var(--sl);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;display:block}
+.ti{width:100%;background:var(--gs);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:8px 11px;color:var(--wh);font-size:.82rem;font-family:inherit;outline:none;transition:border .15s}
+.ti:focus{border-color:var(--bl3)}
+.tsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394A3B8' fill='none' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.pcard{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:1.25rem;margin-bottom:10px}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:.85rem}
+.pname{font-size:.95rem;font-weight:700;margin-bottom:3px}
+.pmeta{font-size:.75rem;color:var(--sl)}
+.ptl{display:flex;flex-direction:column}
+.tli{display:flex;gap:10px;padding:8px 0}
+.tli:not(:last-child){border-bottom:1px solid rgba(255,255,255,.05)}
+.tll{display:flex;flex-direction:column;align-items:center;width:18px}
+.tld{width:8px;height:8px;border-radius:50%;border:2px solid var(--bl3);flex-shrink:0}
+.tld.dn{background:var(--gn2);border-color:var(--gn2)}.tld.wn{background:var(--am2);border-color:var(--am2)}
+.tline{flex:1;width:1px;background:rgba(255,255,255,.09)}
+.tlc{flex:1;min-width:0}
+.tlt{font-size:.67rem;color:var(--sl);margin-bottom:2px}
+.tld2{font-size:.8rem;font-weight:500}
+.tln{font-size:.73rem;color:var(--sl);margin-top:1px}
+.arow{display:flex;gap:6px;margin-top:.85rem;flex-wrap:wrap}
+.abtn{padding:6px 13px;border-radius:7px;font-size:.75rem;font-weight:500;cursor:pointer;font-family:inherit;border:none;transition:all .15s}
+.abtn.pr{background:var(--bl);color:#fff}.abtn.sc{background:var(--gs);border:1px solid rgba(255,255,255,.1);color:var(--wh)}
+.abtn:hover{opacity:.85;transform:translateY(-1px)}
+
+/* SETTINGS */
+.set-pg{padding:1.75rem;max-width:800px;margin:0 auto}
+.ssec{background:var(--gs3);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:1.25rem;margin-bottom:10px}
+.ssec h3{font-size:.85rem;font-weight:700;margin-bottom:.85rem;padding-bottom:.65rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.srow2{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.srow2:last-child{border-bottom:none;padding-bottom:0}
+.si{flex:1;min-width:0;margin-right:14px}
+.sn{font-size:.83rem;font-weight:500;margin-bottom:2px}
+.sd2{font-size:.73rem;color:var(--sl)}
+.tgl{width:38px;height:22px;background:rgba(255,255,255,.15);border-radius:11px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.tgl.on{background:var(--tl)}.tgl::after{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:transform .2s}.tgl.on::after{transform:translateX(16px)}
+
+/* FOOTER */
+footer{background:var(--nv2);border-top:1px solid rgba(255,255,255,.07);padding:2.5rem 2rem;margin-top:1.5rem}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:1.75rem;max-width:1100px;margin:0 auto}
+@media(max-width:680px){.fgrid{grid-template-columns:1fr 1fr}}
+.ftag{font-size:.78rem;color:var(--sl);margin-top:8px;line-height:1.6}
+.fch4{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sl);margin-bottom:.85rem}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:7px}
+.flinks a{font-size:.8rem;color:var(--sl2);text-decoration:none;transition:color .15s;cursor:pointer}
+.flinks a:hover{color:var(--wh)}
+.fbot{max-width:1100px;margin:1.75rem auto 0;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.73rem;color:var(--sl)}
+.certs{display:flex;gap:6px;flex-wrap:wrap}
+.cert{background:var(--gs);border:1px solid rgba(255,255,255,.09);padding:2px 9px;border-radius:4px;font-size:.66rem;font-weight:600;letter-spacing:.04em}
+</style>
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">TravelShield v2 — Emergency Passenger Assistance and Customer Satisfaction Platform</h2>
+
+<nav>
+  <div class="logo"><div class="logo-sq">✈</div>TravelShield</div>
+  <div class="nav-links">
+    <button class="nl active" onclick="sp('home')">Home</button>
+    <button class="nl" onclick="sp('dash')">Dashboard</button>
+    <button class="nl" onclick="sp('csat')">⭐ CSAT</button>
+    <button class="nl" onclick="sp('pax')">Passengers</button>
+    <button class="nl" onclick="sp('acc')">Hotels</button>
+    <button class="nl" onclick="sp('alerts')">Alerts</button>
+    <button class="nl" onclick="sp('settings')">Settings</button>
+  </div>
+  <div class="ns"><div class="sd"></div>All systems live</div>
+</nav>
+
+<!-- HOME -->
+<div id="pg-home" class="pg active">
+  <div class="hero">
+    <div class="hbadge">🛡 v2.0 — Now with Customer Satisfaction Analytics</div>
+    <h1>Travel disruptions,<br><em>resolved & rated</em></h1>
+    <p>TravelShield is the command center for airlines and travel operators — handling emergency passenger assistance, accommodation, and now measuring every passenger experience in real time.</p>
+    <div class="hcta">
+      <button class="bp" onclick="sp('dash')">Open Operations Dashboard →</button>
+      <button class="bo" onclick="sp('csat')">View CSAT Analytics</button>
+    </div>
+    <div class="hstats">
+      <div class="hs"><span class="hv">2.4M+</span><span class="hl">Passengers assisted</span></div>
+      <div class="hs"><span class="hv" style="color:var(--tl2)">72</span><span class="hl">NPS score</span></div>
+      <div class="hs"><span class="hv" style="color:var(--am2)">4.6★</span><span class="hl">Avg satisfaction</span></div>
+      <div class="hs"><span class="hv">98.7%</span><span class="hl">Hotel match rate</span></div>
+      <div class="hs"><span class="hv" style="color:var(--gn2)">&lt;4min</span><span class="hl">Avg response</span></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="sec">
+    <div class="slbl">What's new in v2.0</div>
+    <div class="stit">Customer satisfaction built in</div>
+    <p class="ssub">Every passenger interaction is now measured — NPS surveys, 5-star ratings, qualitative feedback, and trend analytics across all disruption types.</p>
+    <div class="fgrid">
+      <div class="fc"><div class="fi pu">📊</div><h3>NPS tracking</h3><p>Net Promoter Score tracked per incident, route, and airline partner. Benchmark against industry averages in real time.</p></div>
+      <div class="fc"><div class="fi tl">⭐</div><h3>5-star rating engine</h3><p>Post-disruption surveys auto-sent to passengers. Rate hotel quality, communication speed, and overall handling.</p></div>
+      <div class="fc"><div class="fi pk">💬</div><h3>Sentiment analysis</h3><p>AI-powered review categorization identifies common pain points, praise themes, and emerging issues across thousands of reviews.</p></div>
+      <div class="fc"><div class="fi am">📈</div><h3>CSAT trend dashboard</h3><p>Week-over-week and month-over-month satisfaction trends correlated to disruption types, seasons, and hotel partners.</p></div>
+      <div class="fc"><div class="fi bl">🏨</div><h3>Hotel performance scores</h3><p>Each partner hotel receives a satisfaction score based on passenger reviews. Underperforming properties flagged automatically.</p></div>
+      <div class="fc"><div class="fi gn">🔁</div><h3>Closed-loop feedback</h3><p>Dissatisfied passengers flagged for proactive recovery — additional compensation, personal apology, or loyalty points.</p></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="sec">
+    <div class="slbl">Core capabilities</div>
+    <div class="stit">Full disruption lifecycle</div>
+    <div class="fgrid">
+      <div class="fc"><div class="fi bl">🚨</div><h3>Real-time disruption detection</h3><p>Automated feeds from airline ops, weather, and ATC. Trigger response protocols within seconds.</p></div>
+      <div class="fc"><div class="fi tl">🏨</div><h3>Accommodation verification</h3><p>Live room availability across 180+ partner hotels with AI-driven passenger matching.</p></div>
+      <div class="fc"><div class="fi am">📡</div><h3>Multi-channel alerts</h3><p>Push, SMS, email, and gate displays. Passengers receive hotel details, voucher codes, and transport instructions instantly.</p></div>
+      <div class="fc"><div class="fi gn">⚖</div><h3>EU261 / DOT compliance</h3><p>Generate entitlement vouchers, meal compensation, and transport at scale with full audit trail.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="pg-dash" class="pg">
+  <div class="dash">
+    <div class="dh">
+      <div class="dt">Operations Center</div>
+      <div class="chips">
+        <div class="chip on">Live</div>
+        <div class="chip" onclick="toggleChip(this)">24h</div>
+        <div class="chip" onclick="toggleChip(this)">7d</div>
+      </div>
+    </div>
+    <div class="kgrid">
+      <div class="kpi"><div class="kl">Active incidents</div><div class="kv" style="color:var(--rd2)">3</div><div class="ks kd">▲ 2 since yesterday</div></div>
+      <div class="kpi"><div class="kl">Affected passengers</div><div class="kv">847</div><div class="ks kn">⚡ 423 pending</div></div>
+      <div class="kpi"><div class="kl">Hotels confirmed</div><div class="kv" style="color:var(--gn2)">312</div><div class="ks ku">78% match rate</div></div>
+      <div class="kpi"><div class="kl">Vouchers issued</div><div class="kv">1,204</div><div class="ks ku">✓ All compliant</div></div>
+      <div class="kpi"><div class="kl">Today's CSAT</div><div class="kv" style="color:var(--am2)">4.6★</div><div class="ks ku">▲ +0.3 vs last week</div></div>
+      <div class="kpi"><div class="kl">NPS (rolling 30d)</div><div class="kv" style="color:var(--tl2)">72</div><div class="ks ku">▲ +8 pts this month</div></div>
+    </div>
+    <div class="mg">
+      <div class="panel">
+        <div class="ph"><div class="pt">Active disruptions</div><span class="badge rd">3 critical</span></div>
+        <div class="ilist">
+          <div class="inc" onclick="sendPrompt('How does TravelShield handle weather delays at Heathrow?')">
+            <div class="idot rd"></div>
+            <div style="flex:1;min-width:0">
+              <div class="it">BA178 LHR→JFK — Weather delay 7h+</div>
+              <div class="im">287 pax · 186 need hotels · CSAT pending</div>
+              <div class="pb"><div class="pf" style="width:65%;background:var(--rd2)"></div></div>
+              <div class="im">Hotels 65% confirmed</div>
+            </div>
+            <span class="badge rd">Critical</span>
+          </div>
+          <div class="inc" onclick="sendPrompt('What recovery steps does TravelShield take for technical diversions?')">
+            <div class="idot am"></div>
+            <div style="flex:1;min-width:0">
+              <div class="it">QF82 SIN→SYD — Technical, diverted MEL</div>
+              <div class="im">342 pax · All need accommodation · CSAT: 3.9★</div>
+              <div class="pb"><div class="pf" style="width:89%;background:var(--am2)"></div></div>
+              <div class="im">Hotels 89% confirmed</div>
+            </div>
+            <span class="badge am">In progress</span>
+          </div>
+          <div class="inc">
+            <div class="idot am"></div>
+            <div style="flex:1;min-width:0">
+              <div class="it">AF038 CDG→ORD — ATC strike, 5h</div>
+              <div class="im">218 pax · Meal vouchers issued · CSAT: 4.1★</div>
+              <div class="pb"><div class="pf" style="width:100%;background:var(--gn2)"></div></div>
+              <div class="im">Vouchers 100% issued</div>
+            </div>
+            <span class="badge am">Monitoring</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">CSAT snapshot</div><span class="badge pu">Live</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="text-align:center;padding:.75rem 0">
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;color:var(--tl2)">72</div>
+            <div style="font-size:.72rem;color:var(--sl)">Net Promoter Score</div>
+            <div style="display:flex;gap:1rem;justify-content:center;margin-top:.6rem">
+              <div style="text-align:center"><div style="font-size:.9rem;font-weight:700;color:var(--gn2)">68%</div><div style="font-size:.62rem;color:var(--sl)">Promoters</div></div>
+              <div style="text-align:center"><div style="font-size:.9rem;font-weight:700;color:var(--sl2)">16%</div><div style="font-size:.62rem;color:var(--sl)">Passives</div></div>
+              <div style="text-align:center"><div style="font-size:.9rem;font-weight:700;color:var(--rd2)">12%</div><div style="font-size:.62rem;color:var(--sl)">Detractors</div></div>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,.07);padding-top:.75rem">
+            <div class="trend-row"><span>Communication speed</span><span class="trend-badge" style="background:rgba(22,163,74,.15);color:var(--gn2)">4.7★</span></div>
+            <div class="trend-row"><span>Hotel quality</span><span class="trend-badge" style="background:rgba(245,158,11,.15);color:var(--am2)">4.2★</span></div>
+            <div class="trend-row"><span>Transport service</span><span class="trend-badge" style="background:rgba(245,158,11,.15);color:var(--am2)">4.4★</span></div>
+            <div class="trend-row"><span>Overall experience</span><span class="trend-badge" style="background:rgba(22,163,74,.15);color:var(--gn2)">4.6★</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CSAT PAGE -->
+<div id="pg-csat" class="pg">
+  <div class="csat">
+    <div class="dh"><div class="dt">Customer Satisfaction Analytics</div><div class="chips"><div class="chip on">30 days</div><div class="chip" onclick="toggleChip(this)">90 days</div><div class="chip" onclick="toggleChip(this)">12 months</div></div></div>
+
+    <div class="nps-hero">
+      <div class="nps-score-ring">
+        <svg viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"/>
+          <circle cx="55" cy="55" r="46" fill="none" stroke="#1dbda0" stroke-width="9" stroke-dasharray="202 289" stroke-dashoffset="72" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+        </svg>
+        <div class="nps-val"><span class="nps-num">72</span><span class="nps-lbl">NPS</span></div>
+      </div>
+      <div class="nps-details">
+        <h2>Net Promoter Score — Excellent</h2>
+        <p>Your NPS of 72 is significantly above the travel industry average of 34. Scores above 70 are considered world-class. The biggest driver this month: improved hotel communication speed.</p>
+        <div class="nps-seg">
+          <div class="seg"><div class="seg-val" style="color:var(--gn2)">68%</div><div class="seg-lbl">Promoters (9–10)</div></div>
+          <div class="seg"><div class="seg-val" style="color:var(--sl2)">16%</div><div class="seg-lbl">Passives (7–8)</div></div>
+          <div class="seg"><div class="seg-val" style="color:var(--rd2)">12%</div><div class="seg-lbl">Detractors (0–6)</div></div>
+          <div class="seg"><div class="seg-val">3,841</div><div class="seg-lbl">Total responses</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cgrid">
+      <div class="ccard"><div class="cc-lbl">Overall CSAT</div><div class="cc-val" style="color:var(--am2)">4.6 / 5.0</div><div class="cc-bar"><div class="cc-fill" style="width:92%;background:var(--am2)"></div></div></div>
+      <div class="ccard"><div class="cc-lbl">Communication</div><div class="cc-val" style="color:var(--gn2)">4.7 / 5.0</div><div class="cc-bar"><div class="cc-fill" style="width:94%;background:var(--gn2)"></div></div></div>
+      <div class="ccard"><div class="cc-lbl">Hotel quality</div><div class="cc-val" style="color:var(--am2)">4.2 / 5.0</div><div class="cc-bar"><div class="cc-fill" style="width:84%;background:var(--am2)"></div></div></div>
+      <div class="ccard"><div class="cc-lbl">Transport</div><div class="cc-val" style="color:var(--am2)">4.4 / 5.0</div><div class="cc-bar"><div class="cc-fill" style="width:88%;background:var(--am2)"></div></div></div>
+      <div class="ccard"><div class="cc-lbl">Survey response rate</div><div class="cc-val" style="color:var(--tl2)">73%</div><div class="cc-bar"><div class="cc-fill" style="width:73%;background:var(--tl2)"></div></div></div>
+      <div class="ccard"><div class="cc-lbl">Recovery rate</div><div class="cc-val" style="color:var(--gn2)">89%</div><div class="cc-bar"><div class="cc-fill" style="width:89%;background:var(--gn2)"></div></div></div>
+    </div>
+
+    <div class="chart-panel">
+      <div class="ph"><div class="pt">CSAT trend — last 30 days</div><span class="badge bl">Daily avg</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:.75rem;font-size:.72rem;color:var(--sl2)">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:3px;background:#1dbda0;display:inline-block;border-radius:2px"></span>CSAT score</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:3px;background:#f59e0b;display:inline-block;border-radius:2px;border-top:2px dashed #f59e0b;background:none"></span>NPS (÷10)</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px"><canvas id="csatChart" role="img" aria-label="CSAT trend line chart over 30 days showing scores between 4.0 and 4.9">Daily satisfaction scores ranging 4.0–4.9 over 30 days.</canvas></div>
+    </div>
+
+    <div class="breakdown-grid">
+      <div class="panel">
+        <div class="ph"><div class="pt">Star rating breakdown</div></div>
+        <div id="rating-breakdown">
+          <div class="rating-row"><span>5★</span><div class="rb-bar"><div class="rb-fill" style="width:58%"></div></div><span>58%</span></div>
+          <div class="rating-row"><span>4★</span><div class="rb-bar"><div class="rb-fill" style="width:26%"></div></div><span>26%</span></div>
+          <div class="rating-row"><span>3★</span><div class="rb-bar"><div class="rb-fill" style="width:10%"></div></div><span>10%</span></div>
+          <div class="rating-row"><span>2★</span><div class="rb-bar"><div class="rb-fill" style="width:4%"></div></div><span>4%</span></div>
+          <div class="rating-row"><span>1★</span><div class="rb-bar"><div class="rb-fill" style="width:2%"></div></div><span>2%</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">CSAT by disruption type</div></div>
+        <div class="trend-row"><span>Weather delay</span><span class="trend-badge" style="background:rgba(22,163,74,.15);color:var(--gn2)">4.8★</span></div>
+        <div class="trend-row"><span>Technical fault</span><span class="trend-badge" style="background:rgba(245,158,11,.15);color:var(--am2)">4.3★</span></div>
+        <div class="trend-row"><span>ATC strike</span><span class="trend-badge" style="background:rgba(245,158,11,.15);color:var(--am2)">4.1★</span></div>
+        <div class="trend-row"><span>Overbooking</span><span class="trend-badge" style="background:rgba(220,38,38,.15);color:var(--rd2)">3.6★</span></div>
+        <div class="trend-row"><span>Crew unavailable</span><span class="trend-badge" style="background:rgba(245,158,11,.15);color:var(--am2)">4.0★</span></div>
+        <div class="trend-row" style="margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)">
+          <button style="font-size:.75rem;background:none;border:none;color:var(--bl3);cursor:pointer;padding:0" onclick="sendPrompt('Which disruption type has the lowest CSAT score and how can TravelShield improve it?')">Analyse lowest scores ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-panel">
+      <div class="ph"><div class="pt">Passenger reviews</div><span class="badge pu">3,841 total</span></div>
+      <div class="review-filters">
+        <div class="rf on" onclick="filterReviews(this,'all')">All</div>
+        <div class="rf" onclick="filterReviews(this,'5')">5★</div>
+        <div class="rf" onclick="filterReviews(this,'4')">4★</div>
+        <div class="rf" onclick="filterReviews(this,'low')">1–3★</div>
+        <div class="rf" onclick="filterReviews(this,'hotel')">Hotel feedback</div>
+        <div class="rf" onclick="filterReviews(this,'comm')">Communication</div>
+      </div>
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PASSENGERS -->
+<div id="pg-pax" class="pg">
+  <div class="pax-pg">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:1rem">Passenger Assistance Tracker</h2>
+    <div class="sbox">
+      <div class="srow">
+        <div class="ig"><label class="ilbl">Booking ref</label><input class="ti" type="text" placeholder="e.g. ABC123"/></div>
+        <div class="ig"><label class="ilbl">Last name</label><input class="ti" type="text" placeholder="Surname"/></div>
+        <div class="ig"><label class="ilbl">Flight</label><input class="ti" type="text" placeholder="e.g. BA178"/></div>
+        <div class="ig" style="max-width:150px"><label class="ilbl">Status</label><select class="ti tsel"><option>All</option><option>Needs hotel</option><option>Confirmed</option><option>Voucher issued</option></select></div>
+      </div>
+      <button class="bp" style="width:100%;justify-content:center" onclick="loadPax()">Search passengers</button>
+    </div>
+    <div id="pax-res"></div>
+  </div>
+</div>
+
+<!-- HOTELS -->
+<div id="pg-acc" class="pg">
+  <div class="acc-pg">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:.25rem">Accommodation Verification</h2>
+    <p style="color:var(--sl);font-size:.82rem;margin-bottom:1rem">Live verified partner hotel inventory — now with passenger satisfaction scores</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem">
+      <select class="ti" style="max-width:200px"><option>LHR — London Heathrow</option><option>CDG — Paris CDG</option><option>JFK — New York JFK</option><option>SIN — Singapore Changi</option></select>
+      <select class="ti" style="max-width:150px"><option>All ratings</option><option>3★ Budget</option><option>4★ Standard</option><option>5★ Premium</option></select>
+      <select class="ti" style="max-width:150px"><option>Any CSAT</option><option>4.5★+ only</option><option>4.0★+ only</option></select>
+      <button class="bp">Search inventory</button>
+    </div>
+    <div class="hgrid">
+      <div class="hcard" onclick="sendPrompt('How do I book multiple rooms at the Marriott Heathrow and what is their CSAT score?')">
+        <div class="him">🏨<span class="stars">★★★★</span><span class="vfd">✓ Verified</span><span class="csat-badge">4.7★ CSAT</span></div>
+        <div class="hbody">
+          <div class="hotel-rating"><span class="hr-score">4.7</span><span class="hr-stars">★★★★★</span><span class="hr-cnt">(284 reviews)</span></div>
+          <div class="hn">Marriott London Heathrow</div>
+          <div class="hl">📍 0.3km from T4 · Shuttle included</div>
+          <div class="hm"><div class="hp">£189 <span>/night</span></div><div class="rl">48 rooms</div></div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="him">🏨<span class="stars">★★★</span><span class="vfd">✓ Verified</span><span class="csat-badge">4.3★ CSAT</span></div>
+        <div class="hbody">
+          <div class="hotel-rating"><span class="hr-score">4.3</span><span class="hr-stars">★★★★</span><span class="hr-cnt">(198 reviews)</span></div>
+          <div class="hn">Holiday Inn Express T5</div>
+          <div class="hl">📍 1.2km · Shuttle available</div>
+          <div class="hm"><div class="hp">£129 <span>/night</span></div><div class="rl">112 rooms</div></div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="him">🏨<span class="stars">★★★★★</span><span class="vfd">✓ Verified</span><span class="csat-badge">4.9★ CSAT</span></div>
+        <div class="hbody">
+          <div class="hotel-rating"><span class="hr-score">4.9</span><span class="hr-stars">★★★★★</span><span class="hr-cnt">(412 reviews)</span></div>
+          <div class="hn">Sofitel London Heathrow</div>
+          <div class="hl">📍 0.1km · In-terminal</div>
+          <div class="hm"><div class="hp">£298 <span>/night</span></div><div class="rl" style="color:var(--rd2)">3 rooms left!</div></div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="him">🏨<span class="stars">★★★★</span><span class="vfd">✓ Verified</span><span class="csat-badge">4.5★ CSAT</span></div>
+        <div class="hbody">
+          <div class="hotel-rating"><span class="hr-score">4.5</span><span class="hr-stars">★★★★★</span><span class="hr-cnt">(156 reviews)</span></div>
+          <div class="hn">Radisson Blu Edwardian</div>
+          <div class="hl">📍 0.8km · Free shuttle</div>
+          <div class="hm"><div class="hp">£165 <span>/night</span></div><div class="rl">29 rooms</div></div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="him">🏨<span class="stars">★★★</span><span class="vfd">✓ Verified</span><span class="csat-badge">4.1★ CSAT</span></div>
+        <div class="hbody">
+          <div class="hotel-rating"><span class="hr-score">4.1</span><span class="hr-stars">★★★★</span><span class="hr-cnt">(89 reviews)</span></div>
+          <div class="hn">Premier Inn Heathrow T4</div>
+          <div class="hl">📍 0.5km · Walk/shuttle</div>
+          <div class="hm"><div class="hp">£99 <span>/night</span></div><div class="rl">201 rooms</div></div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="him">🏨<span class="stars">★★★★</span><span class="vfd">✓ Verified</span><span class="csat-badge">4.6★ CSAT</span></div>
+        <div class="hbody">
+          <div class="hotel-rating"><span class="hr-score">4.6</span><span class="hr-stars">★★★★★</span><span class="hr-cnt">(221 reviews)</span></div>
+          <div class="hn">Hilton Garden Inn T2/T3</div>
+          <div class="hl">📍 1.5km · Shuttle 24h</div>
+          <div class="hm"><div class="hp">£155 <span>/night</span></div><div class="rl">67 rooms</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERTS -->
+<div id="pg-alerts" class="pg">
+  <div class="alrt-pg">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:1rem">Alert Management</h2>
+    <div class="acompose">
+      <div style="font-size:.83rem;font-weight:600;margin-bottom:.85rem">Compose passenger alert</div>
+      <div class="atypes">
+        <div class="at on" onclick="setAT(this)">🚨 Disruption</div>
+        <div class="at" onclick="setAT(this)">🏨 Hotel assigned</div>
+        <div class="at" onclick="setAT(this)">🎫 Voucher</div>
+        <div class="at" onclick="setAT(this)">✈ Rebooking ready</div>
+        <div class="at" onclick="setAT(this)">🚌 Transport</div>
+        <div class="at" onclick="setAT(this)">⭐ Survey request</div>
+        <div class="at" onclick="setAT(this)">✅ Resolved</div>
+      </div>
+      <div class="srow" style="margin-bottom:8px">
+        <div class="ig"><label class="ilbl">Target flight</label><select class="ti tsel"><option>BA178 — 287 pax</option><option>QF82 — 342 pax</option><option>AF038 — 218 pax</option><option>All affected</option></select></div>
+        <div class="ig"><label class="ilbl">Channel</label><select class="ti tsel"><option>All channels</option><option>Push only</option><option>SMS only</option><option>Email only</option></select></div>
+      </div>
+      <textarea class="ti" rows="3" style="resize:vertical;margin-bottom:8px" placeholder="Message — use {name}, {hotel}, {voucher_code}, {flight}...">Dear {name}, your flight {flight} is delayed. We've arranged your stay at {hotel}. Voucher: {voucher_code}. Shuttle from Gate 7 every 20 mins.</textarea>
+      <button class="bp" onclick="sendAlrt()">Send to 287 passengers →</button>
+    </div>
+    <div style="font-size:.83rem;font-weight:600;margin-bottom:.65rem">Alert log</div>
+    <div class="alog" id="alog">
+      <div class="ae cr"><div class="at-top"><span class="badge rd">Critical</span><span style="font-weight:500">Disruption notice — BA178</span><span class="atime">14:38 UTC</span></div><div style="color:var(--sl);font-size:.77rem">287 pax notified push+SMS. 94% delivery. Hotel assignments in progress.</div></div>
+      <div class="ae wa"><div class="at-top"><span class="badge am">Update</span><span style="font-weight:500">Hotel assignment — QF82 batch 2</span><span class="atime">14:15 UTC</span></div><div style="color:var(--sl);font-size:.77rem">156 pax assigned Marriott MEL. Vouchers generated. Shuttle 15:30.</div></div>
+      <div class="ae su"><div class="at-top"><span class="badge pu">Survey</span><span style="font-weight:500">CSAT survey sent — EK421 resolved</span><span class="atime">13:10 UTC</span></div><div style="color:var(--sl);font-size:.77rem">412 satisfaction surveys sent. Response rate so far: 61%. Avg score: 4.5★</div></div>
+      <div class="ae in"><div class="at-top"><span class="badge bl">Info</span><span style="font-weight:500">Meal vouchers — AF038</span><span class="atime">12:55 UTC</span></div><div style="color:var(--sl);font-size:.77rem">218 meal vouchers (€15) issued per EU261/2004. All delivered via email.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="pg-settings" class="pg">
+  <div class="set-pg">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:1rem">System Settings</h2>
+    <div class="ssec">
+      <h3>CSAT & feedback</h3>
+      <div class="srow2"><div class="si"><div class="sn">Auto-send post-disruption surveys</div><div class="sd2">Send CSAT survey 2h after incident resolved</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="srow2"><div class="si"><div class="sn">Low-score alerts (below 3★)</div><div class="sd2">Notify ops manager when passenger rates below 3</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="srow2"><div class="si"><div class="sn">Closed-loop recovery</div><div class="sd2">Flag detractors for proactive recovery outreach</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="srow2"><div class="si"><div class="sn">Weekly CSAT digest email</div><div class="sd2">NPS + satisfaction summary every Monday 08:00</div></div><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <div class="ssec">
+      <h3>Notifications</h3>
+      <div class="srow2"><div class="si"><div class="sn">Critical disruption alerts</div><div class="sd2">Immediate push + SMS on new critical incident</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="srow2"><div class="si"><div class="sn">Hotel availability warnings</div><div class="sd2">Alert when hotel drops below 20 rooms</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="srow2"><div class="si"><div class="sn">SLA breach warnings</div><div class="sd2">Alert 5min before regulatory deadline</div></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <div class="ssec">
+      <h3>Integrations</h3>
+      <div class="srow2"><div class="si"><div class="sn">Amadeus GDS</div><div class="sd2">Live booking and passenger data sync</div></div><span style="font-size:.73rem;color:var(--gn2)">● Connected</span></div>
+      <div class="srow2"><div class="si"><div class="sn">Sabre Red 360</div><div class="sd2">Real-time flight status and rebooking</div></div><span style="font-size:.73rem;color:var(--gn2)">● Connected</span></div>
+      <div class="srow2"><div class="si"><div class="sn">Marriott Bonvoy API</div><div class="sd2">Direct hotel booking management</div></div><span style="font-size:.73rem;color:var(--gn2)">● Connected</span></div>
+      <div class="srow2"><div class="si"><div class="sn">Stripe (payments)</div><div class="sd2">Voucher and compensation processing</div></div><span style="font-size:.73rem;color:var(--am2)">⚠ Reconnect</span></div>
+      <div class="srow2"><div class="si"><div class="sn">Typeform (CSAT surveys)</div><div class="sd2">Passenger satisfaction survey delivery</div></div><span style="font-size:.73rem;color:var(--gn2)">● Connected</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <div class="logo" style="margin-bottom:8px"><div class="logo-sq">✈</div>TravelShield</div>
+      <p class="ftag">Emergency passenger assistance and customer satisfaction analytics for airlines, rail operators, and travel management companies worldwide.</p>
+      <div class="certs" style="margin-top:.85rem">
+        <span class="cert">ISO 27001</span><span class="cert">SOC 2</span><span class="cert">IATA</span><span class="cert">EU261</span><span class="cert">GDPR</span>
+      </div>
+    </div>
+    <div><div class="fch4">Product</div><ul class="flinks"><li><a onclick="sp('dash')">Operations dashboard</a></li><li><a onclick="sp('csat')">CSAT analytics</a></li><li><a onclick="sp('pax')">Passenger tracking</a></li><li><a onclick="sp('acc')">Hotel verification</a></li><li><a>API docs</a></li></ul></div>
+    <div><div class="fch4">Compliance</div><ul class="flinks"><li><a>EU Reg 261/2004</a></li><li><a>DOT passenger rights</a></li><li><a>IATA Res 830d</a></li><li><a>UK CAA guidelines</a></li><li><a>Audit trail</a></li></ul></div>
+    <div><div class="fch4">Support</div><ul class="flinks"><li><a>24/7 ops support</a></li><li><a>Integration guides</a></li><li><a>Status page</a></li><li><a>Training</a></li><li><a>Contact sales</a></li></ul></div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 TravelShield Technologies. All rights reserved.</span>
+    <span>Privacy · Terms · DPA</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function sp(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('active');
+  const ids=['home','dash','csat','pax','acc','alerts','settings'];
+  const idx=ids.indexOf(id);
+  if(idx>=0) document.querySelectorAll('.nl')[idx].classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='csat') initChart();
+}
+function toggleChip(el){
+  el.closest('.chips').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+}
+function setAT(el){
+  document.querySelectorAll('.at').forEach(a=>a.classList.remove('on'));
+  el.classList.add('on');
+}
+function sendAlrt(){
+  const log=document.getElementById('alog');
+  const now=new Date();
+  const t=now.getUTCHours().toString().padStart(2,'0')+':'+now.getUTCMinutes().toString().padStart(2,'0')+' UTC';
+  const e=document.createElement('div');
+  e.className='ae su';
+  e.innerHTML=`<div class="at-top"><span class="badge gn">Sent</span><span style="font-weight:500">Alert dispatched — BA178</span><span class="atime">${t}</span></div><div style="color:var(--sl);font-size:.77rem">287 passengers notified. Estimated delivery 98.5% within 30s.</div>`;
+  log.insertBefore(e,log.firstChild);
+}
+
+const PAX=[
+  {ref:'BA178-001',name:'Sarah Mitchell',tier:'Gold',fl:'BA178',seat:'2A',hotel:'Marriott LHR T4',rm:'412',st:'confirmed',csat:'4.8★',tl:[{d:true,t:'14:22',desc:'Disruption detected',n:'7h+ weather delay confirmed'},{d:true,t:'14:24',desc:'EU261 rights assessed',n:'Hotel + meal + transport'},{d:true,t:'14:31',desc:'Hotel assigned',n:'Marriott LHR T4 — Room 412'},{d:true,t:'14:33',desc:'Passenger notified',n:'Push+SMS, voucher: TS-7X4K'},{d:false,t:'15:00',desc:'Shuttle departs Gate 7',n:'Est. 15:00 UTC'}]},
+  {ref:'BA178-089',name:'James Okafor',tier:'Standard',fl:'BA178',seat:'24C',hotel:'Holiday Inn T5',rm:'',st:'pending',csat:'—',tl:[{d:true,t:'14:22',desc:'Disruption detected',n:'7h+ weather delay'},{d:true,t:'14:26',desc:'EU261 rights assessed',n:'Hotel + meal voucher'},{w:true,t:'14:45',desc:'Hotel search in progress',n:'Holiday Inn T5 pending'},{d:false,t:'—',desc:'Passenger notification',n:'Pending hotel confirmation'}]},
+  {ref:'QF82-217',name:'Anika Patel',tier:'Platinum',fl:'QF82',seat:'1B',hotel:'Sofitel MEL',rm:'1102',st:'confirmed',csat:'5.0★',tl:[{d:true,t:'09:47',desc:'Diversion declared',n:'MEL — technical fault'},{d:true,t:'09:49',desc:'Platinum passenger flagged',n:'Priority handling active'},{d:true,t:'09:55',desc:'Hotel assigned',n:'Sofitel MEL Suite 1102'},{d:true,t:'10:15',desc:'Limousine transfer',n:'Confirmed, departed T2'}]}
+];
+
+function loadPax(){
+  const el=document.getElementById('pax-res');
+  el.innerHTML=PAX.map(p=>`
+  <div class="pcard">
+    <div class="phead">
+      <div>
+        <div class="pname">${p.name} <span style="font-size:.7rem;background:rgba(30,111,217,.18);color:var(--bl3);padding:2px 7px;border-radius:4px;font-weight:500;vertical-align:middle">${p.tier}</span></div>
+        <div class="pmeta">${p.ref} · ${p.fl} · Seat ${p.seat}${p.hotel?' · '+p.hotel+(p.rm?' Rm '+p.rm:''):''} · CSAT: ${p.csat}</div>
+      </div>
+      <span class="badge ${p.st==='confirmed'?'gn':'am'}">${p.st==='confirmed'?'✓ Confirmed':'⏳ Pending'}</span>
+    </div>
+    <div class="ptl">${p.tl.map((t,i)=>`
+      <div class="tli">
+        <div class="tll"><div class="tld ${t.d?'dn':t.w?'wn':''}"></div>${i<p.tl.length-1?'<div class="tline"></div>':''}</div>
+        <div class="tlc"><div class="tlt">${t.t} UTC</div><div class="tld2">${t.desc}</div><div class="tln">${t.n}</div></div>
+      </div>`).join('')}</div>
+    <div class="arow">
+      <button class="abtn pr" onclick="sendPrompt('What EU261 entitlements does ${p.name} have for the ${p.fl} disruption?')">View entitlements ↗</button>
+      <button class="abtn sc" onclick="sendPrompt('Help rebook ${p.name} on the next available ${p.fl} route')">Rebook ↗</button>
+      <button class="abtn sc">Send update</button>
+      <button class="abtn sc">Print voucher</button>
+    </div>
+  </div>`).join('');
+}
+
+let chartInited=false;
+function initChart(){
+  if(chartInited) return;
+  chartInited=true;
+  const labels=[];
+  const csat=[];
+  const nps=[];
+  for(let i=29;i>=0;i--){
+    const d=new Date();
+    d.setDate(d.getDate()-i);
+    labels.push(d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}));
+    csat.push(parseFloat((4.0+Math.random()*0.9).toFixed(1)));
+    nps.push(parseFloat((6.0+Math.random()*2.5).toFixed(1)));
+  }
+  new Chart(document.getElementById('csatChart'),{
+    type:'line',
+    data:{
+      labels,
+      datasets:[
+        {label:'CSAT score',data:csat,borderColor:'#1dbda0',backgroundColor:'rgba(29,189,160,.08)',fill:true,tension:.4,pointRadius:2,borderWidth:2,pointBorderColor:'#1dbda0'},
+        {label:'NPS ÷10',data:nps,borderColor:'#f59e0b',borderDash:[5,4],fill:false,tension:.4,pointRadius:0,borderWidth:1.5}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}`}}},
+      scales:{
+        x:{ticks:{color:'#94a3b8',font:{size:10},maxTicksLimit:8,maxRotation:0},grid:{color:'rgba(255,255,255,.05)'},border:{color:'rgba(255,255,255,.1)'}},
+        y:{ticks:{color:'#94a3b8',font:{size:10},callback:v=>v.toFixed(1)},grid:{color:'rgba(255,255,255,.05)'},border:{color:'rgba(255,255,255,.1)'},min:3.5,max:5.1}
+      }
+    }
+  });
+}
+
+const REVIEWS=[
+  {name:'Emily Chen',init:'EC',col:'#1e6fd9',stars:5,type:'hotel',meta:'BA178 · Marriott LHR · 3 days ago',body:'Exceptional handling of a nightmare situation. Hotel was pristine, shuttle was punctual, and the TravelShield app kept me informed every step of the way.',tags:['hotel','communication','app'],cats:['5','hotel','comm']},
+  {name:'Marco Rossi',init:'MR',col:'#0fa88a',stars:5,type:'comm',meta:'AF038 · CDG · 5 days ago',body:'The SMS alerts with my voucher code arrived within minutes of the delay announcement. Never felt lost. 10/10 would recommend TravelShield to any airline.',tags:['fast response','voucher','clarity'],cats:['5','comm']},
+  {name:'Priya Sharma',init:'PS',col:'#7c3aed',stars:4,type:'hotel',meta:'QF82 · Sofitel MEL · 1 week ago',body:'Great hotel assignment, really appreciated the Platinum treatment. Would rate 5 stars but the shuttle took 35 minutes to arrive — small improvement needed.',tags:['hotel','transport','platinum'],cats:['4','hotel']},
+  {name:'David Kowalski',init:'DK',col:'#db2777',stars:4,type:'comm',meta:'EK421 · DXB · 1 week ago',body:'Push notifications were spot-on and my hotel was nice. The only friction was the chatbot handoff — needed to speak to a human and it took a few tries.',tags:['communication','chatbot'],cats:['4','comm']},
+  {name:'Fatima Al-Rashid',init:'FA',col:'#f59e0b',stars:5,type:'hotel',meta:'LH400 · FRA · 10 days ago',body:'Impressed. My family of four was given connecting rooms without even asking — TravelShield clearly flagged we were travelling together. Thoughtful system.',tags:['hotel','family','proactive'],cats:['5','hotel']},
+  {name:'James Thornton',init:'JT',col:'#16a34a',stars:2,type:'low',meta:'BA178 · LHR · 2 weeks ago',body:'Hotel confirmation took 2+ hours and I had to sleep in the airport lounge for part of the night. Communication was confusing. Hope this is fixed.',tags:['slow response','hotel delay'],cats:['low','hotel']},
+  {name:'Yuki Tanaka',init:'YT',col:'#0fa88a',stars:5,type:'comm',meta:'NH204 · NRT · 2 weeks ago',body:'The CSAT survey itself was easy to fill — appreciated being asked. TravelShield handled everything smoothly and proactively compensated before I even asked.',tags:['proactive','compensation','survey'],cats:['5','comm']},
+  {name:'Alice Beaumont',init:'AB',col:'#dc2626',stars:3,type:'low',meta:'AF038 · CDG · 3 weeks ago',body:'Voucher arrived fine but meal options at the airport were limited. The hotel was decent. Could use improvement in ground transport coordination.',tags:['voucher','transport','meal'],cats:['low','hotel']},
+];
+
+function filterReviews(el, cat){
+  document.querySelectorAll('.rf').forEach(r=>r.classList.remove('on'));
+  el.classList.add('on');
+  const list=document.getElementById('review-list');
+  const filtered=cat==='all'?REVIEWS:REVIEWS.filter(r=>r.cats.includes(cat));
+  list.innerHTML=filtered.map(r=>`
+  <div class="review">
+    <div class="rv-head">
+      <div class="av" style="background:${r.col}22;color:${r.col}">${r.init}</div>
+      <div style="flex:1">
+        <div class="rv-name">${r.name}</div>
+        <div class="rv-meta">${r.meta}</div>
+      </div>
+      <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+    </div>
+    <div class="rv-body">${r.body}</div>
+    <div class="rv-tags">${r.tags.map(t=>`<span class="rv-tag ${r.stars>=4?'gn':r.stars===3?'am':'rd'}">${t}</span>`).join('')}</div>
+  </div>`).join('');
+}
+
+filterReviews(document.querySelector('.rf.on'),'all');
+loadPax();
+</script>
